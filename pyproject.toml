@@ -1,20 +1,9 @@
-[tool.poetry]
-name = "aventofcode"
+[project]
+name = "advent-of-code"
 version = "0.1.0"
-description = ""
-authors = ["pwalger <paulwalger@protonmail.com>"]
-
-[tool.poetry.dependencies]
-python = "^3.12"
-pre-commit = "^4.0.1"
-
-[tool.poetry.group.dev.dependencies]
-ruff = "^0.8.1"
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
+authors = [{ name = "pwalger", email = "paulwalger@protonmail.com" }]
+requires-python = ">=3.13"
+dependencies = []
 
 [tool.ruff]
 
@@ -26,7 +15,7 @@ exclude = [
     ".vscode",
     "submodules",
 ]
-target-version = "py312"
+target-version = "py313"
 
 [tool.ruff.lint]
 # select rules https://docs.astral.sh/ruff/rules/#rules
@@ -62,3 +51,9 @@ docstring-code-format = false
 # This only has an effect when the `docstring-code-format` setting is
 # enabled.
 docstring-code-line-length = "dynamic"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+]
